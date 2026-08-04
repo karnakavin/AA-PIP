@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces — deep slate luxury, not flat black */
+  --background: #0b0f17;
+  --background-elevated: #111827;
+  --surface: rgba(17, 24, 39, 0.72);
+  --surface-solid: #151c2c;
+  --surface-hover: rgba(30, 41, 59, 0.85);
+  --border: rgba(148, 163, 184, 0.12);
+  --border-strong: rgba(148, 163, 184, 0.22);
+  --foreground: #f1f5f9;
+  --muted: #94a3b8;
+  --muted-foreground: #64748b;
+
+  /* Module accents — never reuse across modules */
+  --mod-dashboard: #3b82f6;
+  --mod-dashboard-grad: linear-gradient(135deg, #1d4ed8 0%, #38bdf8 100%);
+  --mod-properties: #10b981;
+  --mod-properties-grad: linear-gradient(135deg, #047857 0%, #34d399 100%);
+  --mod-leasing: #6366f1;
+  --mod-leasing-grad: linear-gradient(135deg, #4338ca 0%, #818cf8 100%);
+  --mod-sales: #f97316;
+  --mod-sales-grad: linear-gradient(135deg, #c2410c 0%, #fb923c 100%);
+  --mod-managed: #a855f7;
+  --mod-managed-grad: linear-gradient(135deg, #7e22ce 0%, #c084fc 100%);
+  --mod-developers: #06b6d4;
+  --mod-developers-grad: linear-gradient(135deg, #0e7490 0%, #22d3ee 100%);
+  --mod-clients: #ec4899;
+  --mod-clients-grad: linear-gradient(135deg, #be185d 0%, #f472b6 100%);
+  --mod-brokers: #14b8a6;
+  --mod-brokers-grad: linear-gradient(135deg, #0f766e 0%, #2dd4bf 100%);
+  --mod-reports: #eab308;
+  --mod-reports-grad: linear-gradient(135deg, #a16207 0%, #facc15 100%);
+  --mod-analytics: #7c3aed;
+  --mod-analytics-grad: linear-gradient(135deg, #5b21b6 0%, #a78bfa 100%);
+  --mod-settings: #64748b;
+  --mod-settings-grad: linear-gradient(135deg, #334155 0%, #94a3b8 100%);
+  --mod-media: #f43f5e;
+  --mod-media-grad: linear-gradient(135deg, #be123c 0%, #fb7185 100%);
+  --mod-activity: #ef4444;
+  --mod-activity-grad: linear-gradient(135deg, #b91c1c 0%, #f87171 100%);
+  --mod-proposal: #d4a017;
+  --mod-proposal-grad: linear-gradient(135deg, #92700c 0%, #f5d76e 100%);
+  --mod-uploads: #84cc16;
+  --mod-uploads-grad: linear-gradient(135deg, #4d7c0f 0%, #a3e635 100%);
+  --mod-approvals: #22c55e;
+  --mod-approvals-grad: linear-gradient(135deg, #15803d 0%, #4ade80 100%);
+  --mod-notifications: #0ea5e9;
+  --mod-notifications-grad: linear-gradient(135deg, #0369a1 0%, #38bdf8 100%);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 40px rgba(59, 130, 246, 0.12);
+  --glass: blur(20px) saturate(1.4);
+  --sidebar-width: 280px;
+  --sidebar-collapsed: 80px;
+  --topbar-height: 64px;
+}
+
+.light {
+  --background: #f4f6fb;
+  --background-elevated: #ffffff;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-solid: #ffffff;
+  --surface-hover: rgba(241, 245, 249, 0.95);
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --foreground: #0f172a;
+  --muted: #475569;
+  --muted-foreground: #64748b;
+  --shadow-soft: 0 8px 32px rgba(15, 23, 42, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), ui-sans-serif, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient mesh background — not flat */
+.app-mesh {
+  background:
+    radial-gradient(ellipse 80% 60% at 10% -10%, rgba(59, 130, 246, 0.18), transparent 50%),
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(16, 185, 129, 0.1), transparent 45%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(124, 58, 237, 0.08), transparent 50%),
+    var(--background);
+  min-height: 100%;
+}
+
+.glass {
+  background: var(--surface);
+  backdrop-filter: var(--glass);
+  -webkit-backdrop-filter: var(--glass);
+  border: 1px solid var(--border);
+}
+
+.glass-strong {
+  background: var(--surface-solid);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Sensitive data protections */
+.secure-surface {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.secure-surface img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+
+@media print {
+  .no-print,
+  .secure-surface {
+    display: none !important;
+  }
+  body::after {
+    content: "Printing classified PIP data is restricted. Use authorized export.";
+    display: block;
+    padding: 2rem;
+    font-size: 1.25rem;
+  }
+}
+
+/* Watermark layer */
+.watermark-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 50;
+  opacity: 0.07;
+}
+
+.watermark-layer span {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--foreground);
+  transform: rotate(-28deg);
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.06) 25%,
+    rgba(148, 163, 184, 0.14) 50%,
+    rgba(148, 163, 184, 0.06) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}

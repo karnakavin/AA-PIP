@@ -1,0 +1,68 @@
+# PIP local infrastructure
+# Usage: docker compose -f infra/docker-compose.yml up -d
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: pip
+      POSTGRES_PASSWORD: pip_dev_change_me
+      POSTGRES_DB: pip
+    ports:
+      - "5432:5432"
+    volumes:
+      - pip_pg:/var/lib/postgresql/data
+      - ./sql/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pip -d pip"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - pip_redis:/data
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.15.0
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - pip_es:/usr/share/elasticsearch/data
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: pipminio
+      MINIO_ROOT_PASSWORD: pipminio_change_me
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - pip_minio:/data
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: pip
+      RABBITMQ_DEFAULT_PASS: pip_dev_change_me
+
+  # Keycloak deferred to Phase 4 — placeholder service comment in docs
+
+volumes:
+  pip_pg:
+  pip_redis:
+  pip_es:
+  pip_minio:
