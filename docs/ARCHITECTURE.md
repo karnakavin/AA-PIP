@@ -100,12 +100,14 @@ PostgreSQL  Redis   Elasticsearch  MinIO   RabbitMQ   Hangfire
 ## 4. Frontend Architecture (Next.js)
 
 - **App Router** + TypeScript + Tailwind + shadcn/ui primitives  
-- **Module color system** — each domain has a distinct accent (see design tokens)  
+- **UI source of truth:** product mockup locked in [`DESIGN-DASHBOARD.md`](./DESIGN-DASHBOARD.md) + [ADR-003](./adr/003-light-dashboard-design.md) — **light-first**, deep navy sidebar, white KPI cards  
+- **Module accents** remain for domain identity inside light chrome  
 - **TanStack Query** for server state; optimistic mutations where safe  
 - **AG Grid Enterprise** (license required in prod) for property grids  
 - **Framer Motion** for intentional motion (sidebar, drawers, KPI hover)  
 - **Command palette** (Ctrl+K), global search, right drawers, keyboard nav  
 - **Security UX**: dynamic watermark overlay, copy/print restrictions on sensitive routes, session banners  
+- **Claude Code tickets:** [`backlog/DESIGN-SYNC.md`](./backlog/DESIGN-SYNC.md)  
 
 ---
 
